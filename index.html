@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        /* ============================================
+           1. CSS VARIABLES (The Design System)
+           ============================================ */
+        :root {
+            --primary-color: #563C2D;     /* Dark chocolate brown for top bar and buttons */
+            --accent-dark: #47281a;       /* Deepest brown for Name & Headings */
+            --bg-color: #DECBB3;          /* Warm sand/beige background */
+            --card-bg: #F2EFE8;           /* Cream for cards */
+            --text-main: #332117;         /* Very dark brown for body text */
+            --text-muted: #7A5C4A;        /* Muted brown for descriptions */
+            --border-color: #C5B099;      /* Beige-brown for borders */
+            --radius-main: 12px;          /* Clean, standard rounded corners */
+        }
+
+        /* ============================================
+           2. BASE STYLES & SMOOTH SCROLL
+           ============================================ */
+        html { scroll-behavior: smooth; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+           3. NAVIGATION BAR
+           ============================================ */
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--card-bg);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.15); /* Subtle highlight */
+        }
+
+        /* ============================================
+           4. HERO SECTION
+           ============================================ */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-dark);
+            color: var(--card-bg);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: var(--radius-main);
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(71, 40, 26, 0.2);
+        }
+
+        .profile-img {
+            width: 320px;  /* Big, prominent size! */
+            height: 320px; /* Equal height and width */
+            border-radius: 50%; /* Back to a perfect, classic circle */
+            object-fit: cover;
+            
+            /* THE NEW BORDER: The Tailored Double-Ring */
+            border: 2px solid var(--accent-dark); /* Inner dark brown ring */
+            outline: 2px solid var(--accent-dark); /* Outer dark brown ring */
+            outline-offset: 6px; /* Pushes the outer ring away, revealing the sand background in between */
+        }
+
+        /* ============================================
+           5. SECTIONS & LAYOUTS
+           ============================================ */
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            color: var(--accent-dark);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* NEW: Sleek Text Layout for "About Me" */
+        .about-text-layout {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 25px;
+            margin-left: 10px;
+        }
+
+        /* NEW: Timeline Layout for "Education" */
+        .timeline-row {
+            display: flex;
+            gap: 40px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .timeline-row:last-child {
+            border-bottom: none; /* Removes the line from the very last item */
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 180px;
+            font-size: 1.1rem;
+        }
+
+        /* NEW: Split Layout for "Hobbies & Interests" */
+        .split-layout {
+            display: flex;
+            gap: 30px;
+        }
+
+        .split-box {
+            flex: 1; /* Makes both boxes take up exactly half the space */
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--radius-main);
+            border-top: 5px solid var(--primary-color); /* Color accent at the top */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .split-box h3 {
+            color: var(--accent-dark);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* A standard grid for laying out Achievement cards side-by-side */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--radius-main);
+            border: 1px solid #E5DFD5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* ============================================
+           6. LISTS & LINKS
+           ============================================ */
+        ul {
+            padding-left: 20px;
+            color: var(--text-main);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 15px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            border-color: var(--primary-color);
+        }
+
+
+
+        /* ============================================
+           7. MOBILE RESPONSIVENESS
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 0;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .timeline-row {
+                flex-direction: column; /* Stacks the year on top of the text on phones */
+                gap: 5px;
+                padding: 20px 0;
+            }
+            .split-layout {
+                flex-direction: column; /* Stacks the split boxes on phones */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <header class="hero">
+            <div class="hero-text">
+                <h1>Hi, I'm <br>Oliver Gouw</h1>
+                <p>I actively spent my time doing stuff that piques my curiosity.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="https://github.com/mong32321" target="_blank" class="btn">GitHub</a>
+                    <a href="https://www.instagram.com/gouw.oliver/" target="_blank" class="btn">Instagram</a>
+                </div>
+            </div>
+            <div>
+                <!-- Updated placeholder to match the big circle -->
+                <img src="images/my-face.png" alt="A photo of me" class="profile-img">
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-text-layout">
+                <p>
+                    Hello! I am a passionate and curious student based in Jakarta, Indonesia. Many say that time is a valuable resource that shouldn't be wasted, yet I frequently see people failing to truly cherish it. To me, managing time is not just about efficiency or ruthless optimization. It should be spent with intention and given meaning so that it can be remembered and cherished. I choose to spend my time on adventure, discovery, and meaningful goals. Instead of falling into aimless repetition, I seek out endeavors that pique my genuine interest. As I believe this is what we all should do. "All we have to decide is what to do with the time that is given us." — J.R.R. Tolkien 
+
+                </p>
+                <br>
+                <h3>Personal Information</h3>
+                <ul style="list-style-type: none; padding-left: 0; margin-top: 10px;">
+                    <li><strong>Email:</strong> gouwoliver@gmail.com</li>
+                    <li><strong>Location:</strong> Jakarta, Indonesia</li>
+                </ul>
+                <div class="social-links">
+                    <a href="https://github.com/mong32321" target="_blank">GitHub</a>
+                    <a href="https://www.instagram.com/gouw.oliver/" target="_blank">Instagram</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Current Education</h2>
+            
+            <div class="timeline-row">
+                <div class="timeline-year">2025 - Present</div>
+                <div>
+                    <h3>High School / SMA Wardaya</h3>
+                    <p style="margin-top: 10px;">
+                        Currently persuing knowledge, experiencem, wisdom, and great accomplishment alongside with fantastic time in doing so!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <h2>List of Achievements</h2>
+            <div class="card-grid">
+                
+                <div class="card">
+                    <h3>Middle School Valedictorian</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;">2025</p>
+                    <p>Achieved the highest cumulative grade during my studies at SMPK Seraphine B.U. Middle School.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Internship</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;">2024 - 2025</p>
+                    <p>Completed an internship at PT. Mytruss P. Indonesia, taking on roles in data entry and accounting.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="hobbies">
+            <h2>Hobbies & Interests</h2>
+            <p style="margin-bottom: 25px; color: var(--text-muted);">When I'm not studying or working on projects, I enjoy balancing my life with a few key pursuits:</p>
+            
+            <div class="split-layout">
+                <div class="split-box">
+                    <h3>Hobbies</h3>
+                    <ul>
+                        <li><strong>Singing:</strong> Specifically choral as I don't sing other genre that often</li>
+                        <li><strong>Gaming:</strong> RPG, FPS, Strategy and Moba. I enjoy a wide variety of genres.</li>
+                        <li><strong>Sports:</strong> Specifically Badminton and Basketball though currently a bit rusty at both.</li>
+                    </ul>
+                </div>
+                
+                <div class="split-box">
+                    <h3>Interests</h3>
+                    <ul>
+                        <li><strong>Photography:</strong> Very interested and curious about it, though I am still looking for the right time to dive in.</li>
+                        <li><strong>Composing:</strong> Learning steadily, far from perfect.</li>
+                        <li><strong>Literary:</strong> I have great interest in reading and writing yet my current attention spand faced me with an obstacle.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW PROJECTS SECTION -->
+        
+
+    </div>
+
+    <footer style="text-align: center; padding: 30px; background-color: var(--primary-color); color: var(--card-bg); margin-top: 40px;">
+        <p>&copy; 2026 Oliver Gouw. Built carefully with pure HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>
